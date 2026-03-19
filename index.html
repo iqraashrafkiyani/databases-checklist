@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UA92-234 Databases — Assessment Checklist</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --orange: #E8500A;
+    --beige: #F5F0E8;
+    --dark: #1a1a1a;
+    --mid: #555;
+    --light: #999;
+    --border: #e0dbd1;
+    --white: #ffffff;
+    --green: #2e7d32;
+    --done: #bbb;
+  }
+
+  body {
+    font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+    background: var(--beige);
+    color: var(--dark);
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .container { max-width: 800px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 3px solid var(--orange);
+  }
+
+  .logo {
+    background: var(--orange);
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--orange); }
+  .header-text p { font-size: 14px; color: var(--mid); margin-top: 3px; }
+
+  .tabs { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+
+  .tab {
+    padding: 10px 28px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    font-size: 15px;
+    font-weight: 700;
+    font-family: Calibri, sans-serif;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--mid);
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--orange); color: var(--orange); }
+  .tab.active { background: var(--orange); color: white; border-color: var(--orange); }
+
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-label { font-size: 14px; color: var(--mid); margin-bottom: 6px; }
+  .progress-bar { height: 10px; border-radius: 99px; background: #ddd; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; background: var(--green); transition: width 0.3s ease; }
+
+  .section {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    background: var(--orange);
+    padding: 9px 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid #f0ece3;
+    cursor: pointer;
+    transition: background 0.1s;
+    user-select: none;
+  }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: #fdf9f4; }
+
+  .item input[type=checkbox] {
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+
+  .item label {
+    font-size: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+    color: var(--dark);
+  }
+
+  .item.done label {
+    color: var(--done);
+    text-decoration: line-through;
+  }
+
+  .deadline {
+    margin-top: 1.5rem;
+    padding: 14px 18px;
+    background: var(--white);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+  .deadline strong { color: var(--orange); }
+
+  .reset-btn {
+    margin-top: 1.25rem;
+    padding: 9px 20px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: Calibri, sans-serif;
+    color: var(--light);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { border-color: #c00; color: #c00; }
+
+  .footer { margin-top: 2.5rem; text-align: center; font-size: 12px; color: var(--light); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">UA<br>92</div>
+    <div class="header-text">
+      <h1>Databases — UA92-234</h1>
+      <p>Assessment checklist &nbsp;·&nbsp; 2025–2026 &nbsp;·&nbsp; Module Leader: Iqra Kiyani</p>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('a1')">Assessment 1 — Report (25%)</button>
+    <button class="tab" onclick="switchTab('a2')">Assessment 2 — Practical (75%)</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label" id="prog-label"></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="content"></div>
+  <div class="deadline" id="deadline"></div>
+
+  <button class="reset-btn" onclick="resetCurrent()">Reset this assessment</button>
+
+  <div class="footer">University Academy 92 &nbsp;·&nbsp; World of Digital &nbsp;·&nbsp; Submit via Teams by 18:00 on 17 April 2026</div>
+</div>
+
+<script>
+const data = {
+  a1: {
+    deadline: "<strong>Deadline:</strong> 18:00 on Friday 17 April 2026 &nbsp;·&nbsp; Submit as a Word doc (.docx) on Teams",
+    sections: [
+      {
+        title: "What info does Spark Academy need?",
+        items: [
+          "Day-to-day stuff — signing students up, taking payments, tracking who shows up",
+          "Middle management stuff — how courses are doing, how staff are performing",
+          "Big picture stuff — growing the business, making major decisions"
+        ]
+      },
+      {
+        title: "Which type of system fits each level?",
+        items: [
+          "Day-to-day level — e.g. TPS (handles transactions) or OAS (office tools)",
+          "Middle level — e.g. MIS (gives managers reports and summaries)",
+          "Top level — e.g. DSS or ESS (helps leaders make big decisions)",
+          "For each one, explain WHY it fits — back it up with sources you've read"
+        ]
+      },
+      {
+        title: "Who needs what? (stakeholder analysis)",
+        items: [
+          "List who the key people are — students, teachers, managers, business clients, etc.",
+          "For each person, say what information they need",
+          "Connect what they need back to the systems you picked"
+        ]
+      },
+      {
+        title: "How would you build the system?",
+        items: [
+          "Pick a method — Agile, JAD, RAD, or Prototyping",
+          "Explain why that method suits Spark Academy",
+          "Mention why you didn't pick the others"
+        ]
+      },
+      {
+        title: "Finishing touches",
+        items: [
+          "Around 1000 words (900–1100 is fine)",
+          "Arial font — size 12 for normal text, size 14 for headings, 1.5 line spacing",
+          "Title page named: STUDENTID_YourName_Assessment1",
+          "Harvard referencing — every source listed properly at the end",
+          "Submit as a Word file on Teams by 6pm on 17 April 2026"
+        ]
+      }
+    ]
+  },
+  a2: {
+    deadline: "<strong>Deadline:</strong> 18:00 on Friday 17 April 2026 &nbsp;·&nbsp; Submit Word doc + SQL scripts + Excel file + PDF on Teams",
+    sections: [
+      {
+        title: "Part 1 — Draw your database diagram (30%)",
+        items: [
+          "Aim for 8+ tables for a good grade (6 is the bare minimum to pass)",
+          "Tables to include: Campus, Staff, Student, Contact, Course, Certificate, Enrolment, Fee",
+          "Each table needs a unique ID (primary key) and links to other tables (foreign keys)",
+          "Every column needs a data type — e.g. TEXT, INTEGER, DATE",
+          "Show how tables connect to each other and how many (one-to-many, etc.)",
+          "Add notes explaining why you designed it the way you did",
+          "Show that teachers/support can only see their own students — managers see everything"
+        ]
+      },
+      {
+        title: "Part 2 — Build the database in SQLite (30%)",
+        items: [
+          "Script 1: Write SQL to CREATE all your tables — include rules like NOT NULL, primary keys and foreign keys",
+          "Script 2: Write SQL to fill each table with at least 10 rows of data",
+          "Open it in SQLiteStudio or DataGrip and take screenshots to prove it works",
+          "Name your files: firstname_surname_studentid_script1.sql and script2.sql"
+        ]
+      },
+      {
+        title: "Part 3 — Write queries and test everything (30%)",
+        items: [
+          "Query 1: Show student names and the course they're on",
+          "Query 2: Show students who haven't enrolled on any course",
+          "Query 3: Show students who started a course between two dates",
+          "Query 4: Show each course and how many students are on it",
+          "Query 5: Find the teacher with the fewest students",
+          "Query 6: Show the total money made from course fees",
+          "Query 7: Show all students living in a particular city",
+          "Query 8: Show all certificates given out between two dates",
+          "Query 9: Show all staff and whether they are a teacher, support, or manager",
+          "Task 1: Add a new course called 'Virtual Dance' and sign up 5 new students",
+          "Task 2: Delete a course and all the data linked to it",
+          "Task 3: Delete any students with the first name 'Adam'",
+          "Task 4: Delete all courses with the word 'creative' in the name",
+          "Task 5: Delete the Virtual Dance course",
+          "Task 6: Update a student's contact phone number",
+          "Task 7: Change the start date for any students called 'Adam'",
+          "Run an integrity check on every table and write a short explanation of what it does and why it matters",
+          "Export one database view as a PDF",
+          "Export the students table as a CSV file",
+          "Import the courses table into Excel and use Power Query to profile it"
+        ]
+      },
+      {
+        title: "Part 4 — Find a real dataset and analyse it (10%)",
+        items: [
+          "Find a real online dataset related to one of Spark Academy's courses (e.g. arts, dance, music)",
+          "Do a basic profile — what's in it, how many rows, any missing data?",
+          "Calculate the standard deviation and explain what it tells you",
+          "Show a normal distribution",
+          "Do a correlation — do two columns relate to each other?",
+          "Make clear, labelled graphs with a short explanation for each",
+          "Say how your findings could help Spark Academy make a business decision"
+        ]
+      },
+      {
+        title: "Finishing touches",
+        items: [
+          "One Word doc with all 4 parts inside — title page named: STUDENTID_YourName_Assessment2",
+          "Two SQL script files named correctly (script1 and script2)",
+          "Excel file named: firstname_surname_studentid.xlsx",
+          "PDF export of a database view",
+          "Submit everything on Teams by 6pm on 17 April 2026"
+        ]
+      }
+    ]
+  }
+};
+
+let current = 'a1';
+
+function getKey(tab, si, ii) { return `ua92_${tab}_${si}_${ii}`; }
+
+function isChecked(tab, si, ii) {
+  return localStorage.getItem(getKey(tab, si, ii)) === '1';
+}
+
+function setChecked(tab, si, ii, val) {
+  localStorage.setItem(getKey(tab, si, ii), val ? '1' : '0');
+}
+
+function countItems(tab) {
+  let total = 0, done = 0;
+  data[tab].sections.forEach((s, si) => s.items.forEach((_, ii) => {
+    total++;
+    if (isChecked(tab, si, ii)) done++;
+  }));
+  return { total, done };
+}
+
+function toggle(tab, si, ii) {
+  setChecked(tab, si, ii, !isChecked(tab, si, ii));
+  render();
+}
+
+function render() {
+  const d = data[current];
+  const { total, done } = countItems(current);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('prog-label').textContent = `${done} of ${total} done — ${pct}%`;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('deadline').innerHTML = d.deadline;
+
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ['a1','a2'][i] === current);
+  });
+
+  let html = '';
+  d.sections.forEach((sec, si) => {
+    html += `<div class="section"><div class="section-title">${sec.title}</div>`;
+    sec.items.forEach((item, ii) => {
+      const checked = isChecked(current, si, ii);
+      const id = `chk_${si}_${ii}`;
+      html += `<div class="item${checked ? ' done' : ''}" onclick="toggle('${current}', ${si}, ${ii})">
+        <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} onclick="event.stopPropagation(); toggle('${current}', ${si}, ${ii})">
+        <label for="${id}">${item}</label>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById('content').innerHTML = html;
+}
+
+function switchTab(tab) { current = tab; render(); }
+
+function resetCurrent() {
+  if (!confirm('Reset all ticks for this assessment?')) return;
+  data[current].sections.forEach((s, si) => s.items.forEach((_, ii) => {
+    localStorage.removeItem(getKey(current, si, ii));
+  }));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
